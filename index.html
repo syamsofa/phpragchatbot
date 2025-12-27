@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Chatbot Orange</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="chat-container">
+        <div class="chat-header">
+            🤖 Orange Chatbot
+        </div>
+
+        <div class="chat-body">
+            <!-- Pesan bot -->
+            <!-- Loader bot -->
+            <div class="chat-message bot loader" id="botLoader" style="display: none;">
+                <div class="bubble">
+                    <span class="spinner"></span>
+                </div>
+            </div>
+
+            <div class="chat-message bot">
+                <div class="bubble">
+                    Halo 👋 Ada yang bisa saya bantu?
+                </div>
+            </div>
+
+            <!-- Pesan user -->
+            <div class="chat-message user">
+                <div class="bubble">
+                    Saya ingin bertanya tentang layanan data.
+                </div>
+            </div>
+
+            <!-- Pesan bot -->
+            <div class="chat-message bot">
+                <div class="bubble">
+                    Tentu! Silakan sampaikan pertanyaan Anda.
+                </div>
+            </div>
+        </div>
+
+        <div class="chat-input">
+            <input type="text" id="messageInput" placeholder="Ketik pesan..." />
+            <button id="sendBtn">Kirim</button>
+        </div>
+
+    </div>
+
+    <script>
+        const sendBtn = document.getElementById("sendBtn");
+        const input = document.getElementById("messageInput");
+        const chatBody = document.querySelector(".chat-body");
+        const botLoader = document.getElementById("botLoader");
+
+        // Kirim pesan
+        function sendMessage() {
+            const message = input.value.trim();
+            if (!message) return;
+
+            // Tambah pesan user
+            addMessage(message, "user");
+            input.value = "";
+
+            // Tampilkan loader bot
+            showLoader();
+
+            // Simulasi balasan bot (nanti bisa diganti API)
+            setTimeout(() => {
+                hideLoader();
+                addMessage("Terima kasih, pesan Anda sudah saya terima 😊", "bot");
+            }, 1500);
+        }
+
+        // Tambah bubble chat
+        function addMessage(text, sender) {
+            const messageDiv = document.createElement("div");
+            messageDiv.className = `chat-message ${sender}`;
+
+            const bubble = document.createElement("div");
+            bubble.className = "bubble";
+            bubble.textContent = text;
+
+            messageDiv.appendChild(bubble);
+            chatBody.appendChild(messageDiv);
+
+            // Auto scroll ke bawah
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        // Loader bot
+        function showLoader() {
+            botLoader.style.display = "flex";
+            chatBody.appendChild(botLoader);
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        function hideLoader() {
+            botLoader.style.display = "none";
+        }
+
+        // Event tombol kirim
+        sendBtn.addEventListener("click", sendMessage);
+
+        // Enter untuk kirim
+        input.addEventListener("keydown", function (e) {
+            if (e.key === "Enter") {
+                sendMessage();
+            }
+        });
+    </script>
+
+</body>
+
+</html>

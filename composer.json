@@ -1,0 +1,10 @@
+{
+    "require": {
+        "neuron-core/neuron-ai": "^2.10"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/"
+        }
+    }
+}
